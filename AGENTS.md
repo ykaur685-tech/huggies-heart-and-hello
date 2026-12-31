@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business content (contact details, hours, social links, menu, prices, reviews, gallery) lives in `src/data/`; pages read from it and never hard-code it. Why: the owner edits content in one place.
+- Site-wide pieces (header, footer, shared sections) live in `src/components/site/`. Why: keeps routes thin.
+- Contact form messages are saved by a server function into `contact_submissions` with the admin client; the table has no browser access. Why: visitors must never read submissions.
